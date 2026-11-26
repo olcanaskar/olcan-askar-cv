@@ -103,14 +103,12 @@ format — typically three A4 pages. In Chrome or Edge choose **Save as PDF**.
 ## Deploy (when ready)
 
 The site has no build step and uses relative paths, so any static host works.
-For GitHub Pages:
+The folder is already a Git repository with an initial commit. To publish it on
+GitHub Pages:
 
 ```powershell
 cd C:\Projects\olcan-askar-cv
-git init
-git add .
-git commit -m "Add CV site"
-gh repo create olcan-askar-cv --public --source=. --push
+gh repo create olcan-askar-cv --public --source=. --remote=origin --push
 ```
 
 Then open **Settings → Pages** on GitHub, choose **Deploy from a branch**,
