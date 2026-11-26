@@ -161,6 +161,104 @@
       font-size: 14.5px;
     }
 
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .chat-log {
+      margin: 18px 0 0;
+    }
+
+    .chat-log:empty {
+      margin: 0;
+    }
+
+    .exchange {
+      margin: 0 0 24px;
+    }
+
+    .asked {
+      margin: 0 0 6px;
+      font-weight: 700;
+    }
+
+    .reply p {
+      margin: 0 0 6px;
+    }
+
+    .reply p:last-child {
+      margin-bottom: 0;
+    }
+
+    .reply .meta {
+      color: #666;
+      font-size: 14.5px;
+    }
+
+    .chat-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 0;
+    }
+
+    .chat-form input {
+      flex: 1 1 240px;
+      min-width: 0;
+      padding: 8px 10px;
+      border: 1px solid #999;
+      background: #fff;
+      color: #1d1d1f;
+      font: inherit;
+      font-size: 15px;
+    }
+
+    .chat-form input:focus {
+      outline: 2px solid #0645ad;
+      outline-offset: 1px;
+    }
+
+    .chat-form button {
+      padding: 7px 14px;
+      border: 1px solid #1d1d1f;
+      background: #1d1d1f;
+      color: #fff;
+      font: inherit;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .chat-form button:hover {
+      background: #000;
+    }
+
+    .chat-form + .small {
+      margin-top: 10px;
+    }
+
+    .example {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: #0645ad;
+      font: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    .example:hover {
+      color: #000;
+    }
+
     .print {
       margin: 28px 0 0;
     }
@@ -187,6 +285,14 @@
       border-top: 1px solid #ddd;
       color: #666;
       font-size: 14px;
+    }
+
+    footer .print {
+      margin: 0 0 8px;
+    }
+
+    footer p:last-child {
+      margin-bottom: 0;
     }
 
     @media (max-width: 520px) {
@@ -251,6 +357,7 @@
 
       .avatar,
       nav,
+      #ask,
       .print,
       footer {
         display: none;
@@ -331,13 +438,12 @@
         <a href="#education">Education</a>
         <a href="#tools">Tools</a>
         <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href="#ask">Ask</a>
       </nav>
     </header>
 
     <main>
       <p class="lead">I'm Olcan. I make small tools that I want to use: an offline Chinese flashcard app, a browser extension that translates text where you select it, a notebook that lives on your computer.</p>
-      <p>I'm looking for an internship or a junior role. I learn best by shipping something, then fixing what's wrong with it.</p>
       <p class="now small"><strong>Now:</strong> finishing my MIS coursework and maintaining a few plugins for OpenCode and Antigravity. November 2026.</p>
 
       <section id="projects" aria-labelledby="projects-title">
@@ -364,7 +470,7 @@
           <li>
             <h3>Cipher Translator</h3>
             <p>Thirteen ways to encrypt, hash, encode or decode text, all offline. AES-256-GCM, SHA hashes, classical ciphers and twelve alphabets, with Material 3 colors.</p>
-            <p class="meta">React, TypeScript, Capacitor.<br>
+            <p class="meta">React, TypeScript, Capacitor, Web Crypto.<br>
             <a href="https://github.com/olcanaskar/cipher-translator/releases/latest">APK</a>, <a href="https://github.com/olcanaskar/cipher-translator">code</a>.</p>
           </li>
           <li>
@@ -399,7 +505,6 @@
         <p><strong>Management Information Systems</strong><br>
         [University name], expected [Expected graduation year]</p>
         <p class="small">Coursework: Web Based Application Programming (MIS 233), Fall 2026.</p>
-        <p>Two assignments worth opening: <a href="https://github.com/olcanaskar/mis233-assignment3">Task Manager with a Reducer</a> (React, useReducer, Vitest) and <a href="https://github.com/olcanaskar/mis233-assignment4">Destructuring Field Guide</a> (TypeScript, LaTeX).</p>
       </section>
 
       <section id="tools" aria-labelledby="tools-title">
@@ -414,15 +519,21 @@
         <p>I'm a student, so most of my work is on GitHub rather than in a job history. The projects above are the best record I have of how I work: the first version, the README, the release notes, and the bug that only shows up on a phone.</p>
       </section>
 
-      <section id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Contact</h2>
-        <p>Email is the best way to reach me: <a href="mailto:aabdullaholcan@gmail.com">aabdullaholcan@gmail.com</a>. I'm also on <a href="https://github.com/olcanaskar">GitHub</a>.</p>
-        <p>I'm happy to hear about internships, junior roles or a small project. I read every message.</p>
-        <p class="print"><button type="button" data-print>Print this page</button></p>
+      <section id="ask" aria-labelledby="ask-title">
+        <h2 id="ask-title">Ask</h2>
+        <p>A small assistant that answers from this page. Nothing is sent anywhere.</p>
+        <div class="chat-log" id="chat-log" aria-live="polite" aria-label="Conversation"></div>
+        <form class="chat-form" id="chat-form">
+          <label class="visually-hidden" for="chat-input">Your question</label>
+          <input id="chat-input" name="question" type="text" placeholder="What is HanyuPick?" autocomplete="off" required>
+          <button type="submit">Ask</button>
+        </form>
+        <p class="small">Examples: <button class="example" type="button">What is HanyuPick?</button>, <button class="example" type="button">Which projects use TypeScript?</button></p>
       </section>
     </main>
 
     <footer>
+      <p class="print"><button type="button" data-print>Print this page</button></p>
       <p>Last updated November 2026. &copy; 2026 Abdullah Olcan Askar. No framework, no tracking.</p>
     </footer>
   </div>
@@ -433,6 +544,388 @@
         window.print();
       });
     });
+  </script>
+  <script>
+(function () {
+  const form = document.getElementById("chat-form");
+  const input = document.getElementById("chat-input");
+  const log = document.getElementById("chat-log");
+  if (!form || !input || !log) return;
+
+  const clean = (value) => (value || "").replace(/\s+/g, " ").trim();
+
+  const normalise = (value) =>
+    clean(value)
+      .toLowerCase()
+      .replace(/[\u2019']/g, "")
+      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+  const makeP = (text) => {
+    const p = document.createElement("p");
+    p.textContent = text;
+    return p;
+  };
+
+  const makeLink = (href, label) => {
+    const a = document.createElement("a");
+    a.href = href;
+    a.textContent = label;
+    return a;
+  };
+
+  const replyBox = () => {
+    const box = document.createElement("div");
+    box.className = "reply";
+    return box;
+  };
+
+  const projects = [...document.querySelectorAll(".projects li")].map((item) => {
+    const title = item.querySelector("h3");
+    const description = item.querySelector("p:not(.meta)");
+    const meta = item.querySelector(".meta");
+    return {
+      title: clean(title && title.textContent),
+      description: clean(description && description.textContent),
+      meta,
+      search: normalise(
+        [title && title.textContent, description && description.textContent, meta && meta.textContent].join(" ")
+      ),
+    };
+  });
+
+  const aliases = [
+    ["HanyuPick", ["hanyupick", "hanyu", "chinese", "mandarin", "hsk", "flashcard", "flashcards", "pinyin", "handwriting"]],
+    ["Translate Selection", ["translate", "translation", "translates", "extension", "chrome", "brave", "edge", "manifest"]],
+    ["My Library", ["library", "notebook", "bookshelf", "notes", "note"]],
+    ["Cipher Translator", ["cipher", "encrypt", "encryption", "decrypt", "decryption", "aes", "hash", "morse", "base64"]],
+    ["Tasks API", ["tasks api", "task api", "task", "api", "jwt", "backend", "rest", "websocket", "websockets", "sqlite", "drizzle", "hono", "deno", "tests"]],
+    ["Usage Meter for OpenCode", ["usage meter for opencode", "opencode usage", "opencode meter", "opencode plugin", "opencode", "usage meter", "quota", "allowance"]],
+    ["Usage Meter for Antigravity", ["usage meter for antigravity", "antigravity meter", "antigravity", "usage meter", "sparkline"]],
+    ["Telegram Notify", ["telegram bot", "telegram", "notification", "notifications", "notify", "bridge"]],
+  ];
+
+  const techLabels = {
+    "typescript": "TypeScript",
+    "javascript": "JavaScript",
+    "python": "Python",
+    "react native": "React Native",
+    "react": "React",
+    "expo": "Expo",
+    "next js": "Next.js",
+    "deno": "Deno",
+    "hono": "Hono",
+    "drizzle": "Drizzle",
+    "sqlite": "SQLite",
+    "electron": "Electron",
+    "capacitor": "Capacitor",
+    "telegram": "Telegram",
+    "jwt": "JWT",
+    "websocket": "WebSockets",
+    "web crypto": "Web Crypto",
+    "material 3": "Material 3",
+  };
+
+  const email = document.querySelector('.contact-line a[href^="mailto:"]');
+  const github = document.querySelector('.contact-line a[href*="github.com"]');
+  const education = document.getElementById("education");
+  const tools = document.getElementById("tools");
+  const about = document.getElementById("about");
+  const now = document.querySelector(".now");
+  const subtitle = document.querySelector(".subtitle");
+
+  const anchors = () => {
+    const links = [];
+    if (email) links.push({ href: email.href, label: clean(email.textContent) });
+    if (github) links.push({ href: github.href, label: clean(github.textContent) });
+    return links;
+  };
+
+  const textReply = (text, links) => {
+    const box = replyBox();
+    box.appendChild(makeP(text));
+    if (links && links.length) {
+      const line = makeP("");
+      line.className = "meta";
+      links.forEach((item, index) => {
+        if (index) line.appendChild(document.createTextNode(", "));
+        line.appendChild(makeLink(item.href, item.label));
+      });
+      line.appendChild(document.createTextNode("."));
+      box.appendChild(line);
+    }
+    return box;
+  };
+
+  const projectReply = (project) => {
+    const box = replyBox();
+    const p = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = project.title + ".";
+    p.appendChild(strong);
+    p.appendChild(document.createTextNode(" " + project.description));
+    box.appendChild(p);
+    if (project.meta) box.appendChild(project.meta.cloneNode(true));
+    return box;
+  };
+
+  const paragraphReply = (paragraph) => {
+    const box = replyBox();
+    if (paragraph) box.appendChild(paragraph.cloneNode(true));
+    return box;
+  };
+
+  const sectionReply = (section) => {
+    const box = replyBox();
+    if (!section) return box;
+    [...section.querySelectorAll(":scope > p")].forEach((paragraph) => {
+      box.appendChild(paragraph.cloneNode(true));
+    });
+    return box;
+  };
+
+  const contactReply = (availability) => {
+    const box = textReply("Email is the best way to reach Olcan.", anchors());
+    if (availability) {
+      box.appendChild(
+        makeP("The page doesn't say whether he's available for internships or junior roles yet. Email is the best way to ask.")
+      );
+    }
+    return box;
+  };
+
+  const names = (items) => {
+    const list = items.map((item) => item.title);
+    if (list.length < 2) return list.join("");
+    return list.slice(0, -1).join(", ") + " and " + list[list.length - 1];
+  };
+
+  const includes = (haystack, term) => {
+    const safe = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp("(^|\\s)" + safe + "(\\s|$)").test(haystack);
+  };
+
+  const answer = (question) => {
+    const q = normalise(question);
+
+    if (!q) return textReply("Ask a question about a project, the tools or the education.");
+
+    if (/^(hi|hello|hey|hiya)\b/.test(q)) {
+      return textReply("Hi. Ask me about a project, the tools Olcan uses, or his education.");
+    }
+
+    if (/\b(thanks|thank you)\b/.test(q)) {
+      return textReply("You're welcome.");
+    }
+
+    let matches = [];
+    projects.forEach((project) => {
+      let score = 0;
+      if (q.includes(normalise(project.title))) score += 4;
+      const entry = aliases.find((item) => item[0] === project.title);
+      if (entry) {
+        entry[1].forEach((term) => {
+          if (includes(q, term)) score += 2;
+        });
+      }
+      if (score) matches.push({ project, score });
+    });
+
+    if (matches.length) {
+      matches.sort((a, b) => b.score - a.score);
+      const top = matches[0].score;
+      const topProjects = matches.filter((item) => item.score === top).map((item) => item.project);
+      if (topProjects.length === 1) return projectReply(topProjects[0]);
+      return textReply(
+        "That could be more than one project: " + names(topProjects) + ". Ask about one by name."
+      );
+    }
+
+    const tech = [
+      "typescript",
+      "javascript",
+      "python",
+      "react native",
+      "react",
+      "expo",
+      "next js",
+      "deno",
+      "hono",
+      "drizzle",
+      "sqlite",
+      "electron",
+      "capacitor",
+      "telegram",
+      "jwt",
+      "websocket",
+      "web crypto",
+      "material 3",
+    ];
+    const techTerms = tech.filter((term) => includes(q, term));
+    if (techTerms.length) {
+      const results = projects.filter((project) =>
+        techTerms.every((term) => includes(project.search, term))
+      );
+      if (results.length === 1) return projectReply(results[0]);
+      if (results.length > 1) {
+        return textReply(
+          "Projects using " + techTerms.map((term) => techLabels[term] || term).join(" and ") + ": " + names(results) + ". Ask about one by name."
+        );
+      }
+    }
+
+    if (/\b(code|source|repo|repository)\b/.test(q)) {
+      return textReply(
+        "The code links are under each project. There are " + projects.length + " projects: " + names(projects) + "."
+      );
+    }
+
+    if (/\b(project|projects|portfolio|built|build|apps|applications)\b/.test(q)) {
+      if (/\b(how many|count)\b/.test(q)) {
+        return textReply("There are " + projects.length + " projects on the page.");
+      }
+      return textReply(
+        "There are " + projects.length + " projects: " + names(projects) + ". Ask about one by name."
+      );
+    }
+
+    if (/\b(education|study|studies|student|university|school|degree|mis|coursework|class)\b/.test(q)) {
+      const educationText = clean(education && education.textContent);
+      if (!educationText) return textReply("That isn't on the page.");
+      if (educationText.includes("[")) {
+        const box = replyBox();
+        box.appendChild(
+          makeP(
+            "Olcan studies Management Information Systems. The university name and graduation year are still placeholders on this page."
+          )
+        );
+        const coursework = education.querySelector(".small");
+        if (coursework) box.appendChild(coursework.cloneNode(true));
+        return box;
+      }
+      return sectionReply(education);
+    }
+
+    if (
+      /\b(tools|skills|stack|language|languages|framework|frameworks|technologies|technology|tech)\b/.test(q) ||
+      /\b(what|which)\b.*\b(use|using|work with)\b/.test(q)
+    ) {
+      return sectionReply(tools);
+    }
+
+    if (/\b(experience|worked)\b.*\b(with|in|on)\b/.test(q)) {
+      return textReply("That isn't listed on the page. The projects above are the record; email is the best way to ask.", anchors());
+    }
+
+    if (/\b(about|background|yourself|your self|story|bio|experience|job history)\b/.test(q)) {
+      return sectionReply(about);
+    }
+
+    if (/\b(now|currently|current|working|these days)\b/.test(q)) {
+      return now ? paragraphReply(now) : textReply("That isn't on the page.");
+    }
+
+    if (/\b(this page|this site|the page|the site)\b/.test(q)) {
+      return textReply(
+        "This is Olcan Askar's CV. It lists " + projects.length + " projects, education, tools and a short about section. You can ask about any of them."
+      );
+    }
+
+    if (/\b(name|who are you|who is olcan)\b/.test(q)) {
+      return textReply(
+        "Olcan Askar. He's a developer and Management Information Systems student, and the projects on this page are his work."
+      );
+    }
+
+    if (/\b(where|location|based|city|live)\b/.test(q)) {
+      const text = clean(subtitle && subtitle.textContent);
+      if (!text || text.includes("[")) {
+        return textReply("The page doesn't list a city yet. Email is the best way to ask.");
+      }
+      return textReply(text);
+    }
+
+    if (/\b(cv|resume|print|pdf)\b/.test(q)) {
+      return textReply(
+        "This page is the CV. The print link at the bottom opens the browser's print dialog; the layout is set up for two A4 pages."
+      );
+    }
+
+    if (/\b(available|availability|hire|hiring|internship|internships|junior|job|role|roles|freelance)\b/.test(q)) {
+      return contactReply(true);
+    }
+
+    if (/\b(contact|email|mail|reach|message|github)\b/.test(q)) {
+      return contactReply(false);
+    }
+
+    const stopwords = new Set(
+      "the a an and or of to in on for with is are was were do does did you your he his she her it its this that these those what which who how why when where can could would should have has had i me my we our about from at as by be been being not no yes please tell know use using work project projects page site like want show explain describe give".split(
+        " "
+      )
+    );
+    const terms = q.split(" ").filter((term) => term.length > 2 && !stopwords.has(term));
+    if (terms.length) {
+      const candidates = projects.map((project) => ({
+        text: project.search,
+        reply: () => projectReply(project),
+      }));
+      [education, tools, about].forEach((section) => {
+        if (!section) return;
+        section.querySelectorAll(":scope > p").forEach((paragraph) => {
+          const text = normalise(paragraph.textContent);
+          if (text) candidates.push({ text, reply: () => paragraphReply(paragraph) });
+        });
+      });
+      if (now) candidates.push({ text: normalise(now.textContent), reply: () => paragraphReply(now) });
+
+      let best = null;
+      candidates.forEach((candidate) => {
+        const score = terms.filter((term) => includes(candidate.text, term)).length;
+        if (!best || score > best.score) best = { candidate, score };
+      });
+      if (best && best.score > 0) return best.candidate.reply();
+    }
+
+    return textReply(
+      "I only know what's on this page. Ask about a project by name, the tools Olcan uses, or his education. For anything else:",
+      anchors()
+    );
+  };
+
+  const addExchange = (question, reply) => {
+    const exchange = document.createElement("div");
+    exchange.className = "exchange";
+    const asked = makeP(question);
+    asked.className = "asked";
+    exchange.appendChild(asked);
+    exchange.appendChild(reply);
+    log.appendChild(exchange);
+    form.scrollIntoView({ block: "center" });
+  };
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const question = clean(input.value);
+    if (!question) return;
+    input.value = "";
+    addExchange(question, answer(question));
+    input.focus({ preventScroll: true });
+  });
+
+  document.querySelectorAll(".example").forEach((button) => {
+    button.addEventListener("click", () => {
+      input.value = clean(button.textContent);
+      if (form.requestSubmit) {
+        form.requestSubmit();
+      } else {
+        form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+      }
+    });
+  });
+})();
+
   </script>
 </body>
 </html>
