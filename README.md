@@ -17,7 +17,7 @@ Then visit <http://localhost:4173>.
 
 ## What to edit
 
-Everything is in `index.html`, including the styles and both small scripts.
+Everything is in `index.html`, including the styles and the small script.
 
 - **Name and title** — the `<h1>` and `.subtitle` in the header.
 - **Email and GitHub** — the two links in `.contact-line` in the header. Search
@@ -30,16 +30,20 @@ Everything is in `index.html`, including the styles and both small scripts.
   title, description, tech line and links.
 - **Avatar** — replace `assets/avatar.webp` with a square image (112×112 or
   larger). The current one comes from the GitHub profile.
-- **Print CV** — the link in the footer calls the browser's print dialog. The
-  print styles are the `@media print` block near the end of the style section.
-  The current layout prints as two A4 pages.
+- **Printing**: there is no print button on the page. The `@media print` block
+  near the end of the style section still turns the browser's print command into
+  a clean two-page A4 CV. Delete that block if you don't want it.
 
-## The Ask section
+## The Ask panel
 
-The Ask box at the bottom is a small local assistant. It reads the same page you
-are looking at, matches the question against project titles, tools and section
-text, and returns a short answer with links. It does not call an API, send data
-anywhere, or use an API key, so it also works on a static host.
+The Ask button in the header opens a panel from the right side of the page. The
+rest of the page becomes inert while it is open; close it with the Close link,
+Escape, or a click on the dimmed background.
+
+Inside is a small local assistant. It reads the same page you are looking at,
+matches the question against project titles, tools and section text, and returns
+a short answer with links. It does not call an API, send data anywhere, or use an
+API key, so it also works on a static host.
 
 Things to know:
 
@@ -58,7 +62,7 @@ Things to know:
 ## Structure
 
 ```
-index.html              content, styles and the two small scripts
+index.html              content, styles and the small script
 assets/avatar.webp      GitHub avatar
 README.md               this file
 ```
