@@ -618,7 +618,7 @@
       <section id="education" aria-labelledby="education-title">
         <h2 id="education-title">Education</h2>
         <p><strong>Management Information Systems</strong><br>
-        Bogazici University, expected [Expected graduation year]</p>
+        Bogazici University</p>
         <p class="small">Coursework: Web Based Application Programming (MIS 233), Fall 2026.</p>
       </section>
 
@@ -1046,17 +1046,6 @@
     if (/\b(education|study|studies|student|university|school|degree|mis|coursework|class)\b/.test(q)) {
       const educationText = clean(education && education.textContent);
       if (!educationText) return textReply("That isn't on the page.");
-      if (educationText.includes("[")) {
-        const box = replyBox();
-        box.appendChild(
-          makeP(
-            "Olcan studies Management Information Systems at Bogazici University. The expected graduation year is still a placeholder on this page."
-          )
-        );
-        const coursework = education.querySelector(".small");
-        if (coursework) box.appendChild(coursework.cloneNode(true));
-        return box;
-      }
       return sectionReply(education);
     }
 
