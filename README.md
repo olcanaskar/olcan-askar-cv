@@ -62,7 +62,8 @@ How it works:
 - The model is instructed to answer only from the CV, not to invent details, to
   treat `[bracketed]` values as unfilled, and to reply in the question's language.
 - Questions are capped at 500 characters, responses at 300 output tokens, and the
-  server allows 30 requests per 10 minutes per IP (in memory).
+  server allows 30 requests per 10 minutes per IP plus 200 requests per day
+  globally (in memory; `GLOBAL_DAILY_LIMIT`).
 - If Gemini is unavailable or the key is invalid, the panel falls back to the
   local answer engine. The server logs errors without logging the questions.
 - When Gemini is enabled, the question and CV text are sent to Google. The site
@@ -108,6 +109,7 @@ server.js               static server, /api/health, /api/chat -> Gemini
 package.json            npm start script
 .env.example            template for the key and model
 .env                    your key (ignored by Git)
+render.yaml             Render Blueprint for the free Node service
 assets/avatar.webp      GitHub avatar
 README.md               this file
 ```
@@ -122,7 +124,38 @@ README.md               this file
   `.env`), set `HOST=0.0.0.0` if needed, and start with `npm start`. Never commit
   `.env`.
 
-The project is already a Git repository. For GitHub Pages static hosting:
+### Render free web service
+
+`render.yaml` is ready. It creates one free Node web service, binds it to
+`0.0.0.0`, sets the model and the 200/day cap, and asks for `GEMINI_API_KEY` as a
+secret.
+
+1. Push the repository to GitHub.
+2. In the Render Dashboard: **New ? Blueprint**, connect the repository.
+3. Render reads `render.yaml`; paste `GEMINI_API_KEY` when prompted, then deploy.
+4. The site gets an `onrender.com` URL. The health check is `/api/health`.
+
+Free-plan limits (checked November 2026):
+
+- 0.1 CPU, 512 MB RAM, one instance.
+- The service spins down after 15 minutes without traffic; the next request
+  takes about a minute to wake it.
+- 750 free instance hours per workspace per month; a single always-awake service
+  would fit, but the free service normally sleeps and uses fewer.
+- No persistent disk; this site has no database or uploads, so that is fine.
+- Render may restart a free service at any time; the in-memory rate limits reset.
+
+A first visit after a long idle period is the only real downside. For a CV, the
+free plan is a reasonable fit. If you need instant response every time, the
+smallest paid instance or a keep-alive ping is the alternative; the ping would
+also use the monthly free hours.
+
+If the service name `olcan-askar-cv` is taken, change `name` in `render.yaml`
+before creating the Blueprint. Custom domains are supported on free web
+services.
+
+The project is already a Git repository. For GitHub Pages static hosting (no
+Gemini):
 
 ```powershell
 cd C:\Projects\olcan-askar-cv

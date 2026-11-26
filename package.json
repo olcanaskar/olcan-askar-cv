@@ -5,5 +5,8 @@
   "description": "A small CV site with an optional Gemini-backed Q&A panel",
   "scripts": {
     "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

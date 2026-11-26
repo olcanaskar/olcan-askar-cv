@@ -71,6 +71,8 @@ const STATIC_FILES = {
 const rateBuckets = new Map();
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT = 30;
+const DAILY_LIMIT = Number(process.env.GLOBAL_DAILY_LIMIT || 200);
+let dailyUsage = { day: new Date().toISOString().slice(0, 10), count: 0 };
 
 let contextCache = { mtimeMs: 0, text: "" };
 
@@ -190,6 +192,19 @@ function allowed(ip) {
   if (bucket.count >= RATE_LIMIT) return false;
 
   bucket.count += 1;
+  return true;
+}
+
+function withinDailyLimit() {
+  const today = new Date().toISOString().slice(0, 10);
+
+  if (dailyUsage.day !== today) {
+    dailyUsage = { day: today, count: 0 };
+  }
+
+  if (dailyUsage.count >= DAILY_LIMIT) return false;
+
+  dailyUsage.count += 1;
   return true;
 }
 
@@ -324,6 +339,10 @@ const server = http.createServer(async (req, res) => {
 
     if (!getApiKey()) {
       return sendJson(res, 503, { error: "not_configured" });
+    }
+
+    if (!withinDailyLimit()) {
+      return sendJson(res, 429, { error: "daily_limit" });
     }
 
     const result = await askGemini(question);

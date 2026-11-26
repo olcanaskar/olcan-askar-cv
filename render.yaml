@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: olcan-askar-cv
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: "0.0.0.0"
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GLOBAL_DAILY_LIMIT
+        value: "200"
+      - key: GEMINI_API_KEY
+        sync: false
