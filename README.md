@@ -78,7 +78,7 @@ Everything visible is in `index.html`, including the styles and the small script
 
 - **Name and title** — the `<h1>` and `.subtitle` in the header.
 - **Email and GitHub** — the two links in `.contact-line`.
-- **Education** ? the degree, university and coursework under Education.
+- **Education**: the degree, university and coursework under Education.
 - **Projects** — each project is an `<li>` in the Projects list. Change the
   title, description, tech line and links.
 - **Avatar** — replace `assets/avatar.webp` with a square image (112×112 or
