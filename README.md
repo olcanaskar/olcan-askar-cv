@@ -36,7 +36,7 @@ Everything is in `index.html`, including the styles and the small script.
 
 ## The Ask panel
 
-The Ask button in the header opens a panel from the right side of the page. The
+The Ask button fixed at the bottom right of the page opens a panel from the right. The
 rest of the page becomes inert while it is open; close it with the Close link,
 Escape, or a click on the dimmed background.
 
