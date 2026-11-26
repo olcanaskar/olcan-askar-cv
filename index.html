@@ -541,7 +541,7 @@
         <img class="avatar" src="assets/avatar.webp" width="56" height="56" alt="Olcan Askar's GitHub avatar">
         <div>
           <h1>Olcan Askar</h1>
-          <p class="subtitle">Developer and Management Information Systems student in Istanbul.</p>
+          <p class="subtitle">Developer and Management Information Systems student at Bogazici University.</p>
         </div>
       </div>
       <p class="contact-line">
@@ -618,7 +618,7 @@
       <section id="education" aria-labelledby="education-title">
         <h2 id="education-title">Education</h2>
         <p><strong>Management Information Systems</strong><br>
-        Bo?azi?i University, expected [Expected graduation year]</p>
+        Bogazici University, expected [Expected graduation year]</p>
         <p class="small">Coursework: Web Based Application Programming (MIS 233), Fall 2026.</p>
       </section>
 
@@ -1050,7 +1050,7 @@
         const box = replyBox();
         box.appendChild(
           makeP(
-            "Olcan studies Management Information Systems. The university name and graduation year are still placeholders on this page."
+            "Olcan studies Management Information Systems at Bogazici University. The expected graduation year is still a placeholder on this page."
           )
         );
         const coursework = education.querySelector(".small");
@@ -1093,8 +1093,8 @@
 
     if (/\b(where|location|based|city|live)\b/.test(q)) {
       const text = clean(subtitle && subtitle.textContent);
-      if (!text || text.includes("[")) {
-        return textReply("The page doesn't list a city yet. Email is the best way to ask.");
+      if (!text || text.includes("[") || !/\bin\b/.test(text)) {
+        return textReply("The page doesn't list a city. Olcan is a Management Information Systems student at Bogazici University.");
       }
       return textReply(text);
     }
