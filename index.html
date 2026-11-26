@@ -358,6 +358,11 @@
       background: #000;
     }
 
+    .chat-form button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
     .chat-form + .small {
       margin-top: 10px;
     }
@@ -529,6 +534,7 @@
   </style>
 </head>
 <body>
+  <!-- CV CONTEXT START -->
   <div class="page">
     <header>
       <div class="identity">
@@ -634,6 +640,7 @@
       <p>Last updated November 2026. &copy; 2026 Abdullah Olcan Askar. No framework, no tracking.</p>
     </footer>
   </div>
+  <!-- CV CONTEXT END -->
 
   <button class="ask-launcher" type="button" aria-haspopup="dialog" aria-controls="ask" aria-expanded="false" aria-label="Ask about Olcan" data-ask-open>
     <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -648,7 +655,7 @@
       <h2 id="ask-title">Ask</h2>
       <button class="ask-close" type="button" data-ask-close>Close</button>
     </div>
-    <p class="small ask-intro">A small assistant that answers from this page. Nothing is sent anywhere.</p>
+    <p class="small ask-intro" id="ask-intro">A small assistant that answers from this page.</p>
     <div class="chat-log" id="chat-log" aria-live="polite" aria-label="Conversation"></div>
     <div class="ask-bottom">
       <form class="chat-form" id="chat-form">
@@ -666,6 +673,31 @@
   const input = document.getElementById("chat-input");
   const log = document.getElementById("chat-log");
   if (!form || !input || !log) return;
+
+  const intro = document.getElementById("ask-intro");
+  const submitButton = form.querySelector('button[type="submit"]');
+  let busy = false;
+  let geminiEnabled = false;
+
+  const updateIntro = () => {
+    if (!intro) return;
+    intro.textContent = geminiEnabled
+      ? "Powered by Gemini. Questions and the CV text are sent to Google; this site does not store them."
+      : "A small assistant that answers from this page. Nothing is sent anywhere.";
+  };
+
+  const healthPromise = fetch("/api/health", { headers: { Accept: "application/json" } })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((data) => {
+      geminiEnabled = Boolean(data && data.gemini === true);
+      updateIntro();
+      return geminiEnabled;
+    })
+    .catch(() => {
+      geminiEnabled = false;
+      updateIntro();
+      return false;
+    });
 
   const panel = document.getElementById("ask");
   const backdrop = document.querySelector("[data-ask-backdrop]");
@@ -770,6 +802,36 @@
     const box = document.createElement("div");
     box.className = "reply";
     return box;
+  };
+
+  const llmReply = (text) => {
+    const box = replyBox();
+    text.split(/\n{2,}/).forEach((part) => {
+      const value = part.trim();
+      if (value) box.appendChild(makeP(value));
+    });
+    if (!box.childNodes.length) box.appendChild(makeP(text));
+    return box;
+  };
+
+  const askGemini = async (question) => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ question }),
+        signal: controller.signal,
+      });
+      if (!response.ok) return null;
+      const data = await response.json();
+      return typeof data.answer === "string" && data.answer.trim() ? data.answer.trim() : null;
+    } catch {
+      return null;
+    } finally {
+      window.clearTimeout(timer);
+    }
   };
 
   const projects = [...document.querySelectorAll(".projects li")].map((item) => {
@@ -1085,24 +1147,53 @@
     );
   };
 
-  const addExchange = (question, reply) => {
+  const addExchange = (question) => {
     const exchange = document.createElement("div");
     exchange.className = "exchange";
     const asked = makeP(question);
     asked.className = "asked";
+    const reply = replyBox();
+    const pending = makeP("Thinking?");
+    pending.className = "small";
+    reply.appendChild(pending);
     exchange.appendChild(asked);
     exchange.appendChild(reply);
     log.appendChild(exchange);
-    form.scrollIntoView({ block: "center" });
+    log.scrollTop = log.scrollHeight;
+    return { exchange, reply };
   };
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (busy) return;
     const question = clean(input.value);
     if (!question) return;
     input.value = "";
-    addExchange(question, answer(question));
-    input.focus({ preventScroll: true });
+    busy = true;
+    if (submitButton) submitButton.disabled = true;
+    const { reply } = addExchange(question);
+    try {
+      const useGemini = await healthPromise;
+      const geminiAnswer = useGemini ? await askGemini(question) : null;
+      if (geminiAnswer) {
+        reply.replaceWith(llmReply(geminiAnswer));
+      } else {
+        const localReply = answer(question);
+        if (useGemini) {
+          const note = makeP("Gemini did not answer this time; this answer came from the page's local assistant.");
+          note.className = "small";
+          localReply.appendChild(note);
+        }
+        reply.replaceWith(localReply);
+      }
+    } catch {
+      reply.replaceWith(llmReply("I couldn't answer that. Please try again."));
+    } finally {
+      busy = false;
+      if (submitButton) submitButton.disabled = false;
+      if (panelOpen) input.focus({ preventScroll: true });
+      log.scrollTop = log.scrollHeight;
+    }
   });
 
   document.querySelectorAll(".example").forEach((button) => {

@@ -1,0 +1,9 @@
+{
+  "name": "olcan-askar-cv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small CV site with an optional Gemini-backed Q&A panel",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
