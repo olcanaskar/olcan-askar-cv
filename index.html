@@ -1,653 +1,438 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Olcan Askar — Developer building local-first software</title>
-  <meta name="description" content="Olcan Askar is a developer building local-first apps, browser extensions and tools for AI coding workflows. TypeScript, React, Expo, Deno.">
+  <title>Olcan Askar</title>
+  <meta name="description" content="Olcan Askar is a developer and Management Information Systems student. He builds small, offline-first apps and tools.">
   <meta name="author" content="Abdullah Olcan Askar">
-  <meta name="theme-color" content="#f2eee5">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/avatar.webp" type="image/webp">
+  <style>
+    :root {
+      color-scheme: light;
+    }
 
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Olcan Askar — Developer">
-  <meta property="og:description" content="Local-first apps, browser extensions and developer tools. Built with TypeScript, React, Expo and Deno.">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Olcan Askar — Developer">
-  <meta name="twitter:description" content="Local-first apps, browser extensions and developer tools.">
+    * {
+      box-sizing: border-box;
+    }
 
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <noscript>
-    <style>
-      @media (max-width: 860px) {
-        .mobile-menu { display: none !important; }
-        .site-nav { display: flex; flex-wrap: wrap; gap: 12px 16px; }
-        .menu-toggle { display: none; }
-        .header-inner { height: auto; min-height: 66px; padding-block: 10px; }
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 56px 24px 72px;
+      background: #fff;
+      color: #1d1d1f;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+      font-size: 17px;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+    }
+
+    .page {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    header {
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .avatar {
+      flex: none;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 3px 0 0;
+      color: #555;
+      font-size: 15.5px;
+      line-height: 1.45;
+    }
+
+    .contact-line {
+      margin: 12px 0 0;
+      color: #555;
+      font-size: 15px;
+    }
+
+    .contact-line span {
+      padding: 0 6px;
+      color: #aaa;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 18px;
+      margin-top: 20px;
+      font-size: 15.5px;
+    }
+
+    a {
+      color: #0645ad;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: #000;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid #0645ad;
+      outline-offset: 2px;
+    }
+
+    p {
+      margin: 0 0 1em;
+    }
+
+    .lead {
+      font-size: 18px;
+    }
+
+    .small {
+      color: #666;
+      font-size: 14.5px;
+    }
+
+    .now {
+      margin: 22px 0 0;
+    }
+
+    section {
+      scroll-margin-top: 24px;
+    }
+
+    h2 {
+      margin: 36px 0 12px;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .projects {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .projects li {
+      margin: 0 0 26px;
+      break-inside: avoid;
+    }
+
+    .project p {
+      margin: 2px 0 4px;
+    }
+
+    .meta {
+      color: #666;
+      font-size: 14.5px;
+    }
+
+    .print {
+      margin: 28px 0 0;
+    }
+
+    .print button {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: #0645ad;
+      font: inherit;
+      font-size: 15px;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    .print button:hover {
+      color: #000;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 1px solid #ddd;
+      color: #666;
+      font-size: 14px;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 32px 20px 56px;
+        font-size: 16.5px;
       }
-    </style>
-  </noscript>
 
-  <script>document.documentElement.classList.replace('no-js', 'js');</script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Abdullah Olcan Askar",
-    "alternateName": "Olcan Askar",
-    "jobTitle": "Developer",
-    "email": "mailto:aabdullaholcan@gmail.com",
-    "url": "https://github.com/olcanaskar",
-    "sameAs": ["https://github.com/olcanaskar"],
-    "knowsAbout": [
-      "TypeScript", "JavaScript", "React", "React Native", "Expo", "Next.js",
-      "Deno", "Hono", "SQLite", "Browser extensions", "Android", "Electron",
-      "Local-first software"
-    ]
-  }
-  </script>
+      .identity {
+        gap: 14px;
+      }
+
+      .avatar {
+        width: 48px;
+        height: 48px;
+      }
+
+      h1 {
+        font-size: 25px;
+      }
+
+      .subtitle,
+      .contact-line,
+      nav {
+        font-size: 15px;
+      }
+
+      .contact-line a {
+        display: block;
+      }
+
+      .contact-line span {
+        display: none;
+      }
+
+      h2 {
+        margin-top: 32px;
+      }
+    }
+
+    @media print {
+      @page {
+        margin: 16mm;
+      }
+
+      body {
+        padding: 0;
+        color: #000;
+        font-size: 10.5pt;
+        line-height: 1.45;
+      }
+
+      .page {
+        max-width: none;
+      }
+
+      header {
+        padding-bottom: 5mm;
+        margin-bottom: 5mm;
+        border-color: #bbb;
+      }
+
+      .avatar,
+      nav,
+      .print,
+      footer {
+        display: none;
+      }
+
+      h1 {
+        font-size: 20pt;
+      }
+
+      .subtitle,
+      .contact-line {
+        color: #333;
+        font-size: 9.5pt;
+      }
+
+      .contact-line {
+        margin-top: 2mm;
+      }
+
+      a {
+        color: #000;
+        text-decoration: none;
+      }
+
+      .lead {
+        font-size: 11pt;
+      }
+
+      h2 {
+        margin: 5mm 0 2mm;
+        font-size: 12pt;
+      }
+
+      h3 {
+        font-size: 10.5pt;
+      }
+
+      p {
+        margin-bottom: 2mm;
+      }
+
+      .projects li {
+        margin-bottom: 3.5mm;
+      }
+
+      .meta,
+      .small {
+        color: #444;
+        font-size: 9pt;
+      }
+
+      .now {
+        margin-top: 3mm;
+      }
+
+      orphans: 3;
+      widows: 3;
+    }
+  </style>
 </head>
-<body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="grain" aria-hidden="true"></div>
-
-  <header class="site-header" data-header>
-    <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="Olcan Askar, back to top">
-        <span class="brand-mark" aria-hidden="true">OA</span>
-        <span class="brand-name">Olcan Askar</span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary">
-        <a href="#work">Work</a>
-        <a href="#coursework">Coursework</a>
-        <a href="#toolkit">Toolkit</a>
+<body>
+  <div class="page">
+    <header>
+      <div class="identity">
+        <img class="avatar" src="assets/avatar.webp" width="56" height="56" alt="Olcan Askar's GitHub avatar">
+        <div>
+          <h1>Olcan Askar</h1>
+          <p class="subtitle">Developer and Management Information Systems student in [Your city].</p>
+        </div>
+      </div>
+      <p class="contact-line">
+        <a href="mailto:aabdullaholcan@gmail.com">aabdullaholcan@gmail.com</a>
+        <span aria-hidden="true">/</span>
+        <a href="https://github.com/olcanaskar">github.com/olcanaskar</a>
+      </p>
+      <nav aria-label="Sections">
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#tools">Tools</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
+    </header>
 
-      <div class="header-actions">
-        <a class="header-github" href="https://github.com/olcanaskar" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-        <button class="btn btn-small btn-print" type="button" data-print>
-          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
-            <path d="M4.5 5V2.5h7V5M4.5 12H3V7h10v5h-1.5M4.5 9.5h7v4h-7z"/>
-          </svg>
-          Print CV
-        </button>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu" data-menu-toggle>
-          <span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </header>
+    <main>
+      <p class="lead">I'm Olcan. I make small tools that I want to use: an offline Chinese flashcard app, a browser extension that translates text where you select it, a notebook that lives on your computer.</p>
+      <p>I'm looking for an internship or a junior role. I learn best by shipping something, then fixing what's wrong with it.</p>
+      <p class="now small"><strong>Now:</strong> finishing my MIS coursework and maintaining a few plugins for OpenCode and Antigravity. November 2026.</p>
 
-  <div class="mobile-menu" id="site-menu" hidden data-menu>
-    <nav aria-label="Mobile">
-      <a href="#work">Work <span>01</span></a>
-      <a href="#coursework">Coursework <span>02</span></a>
-      <a href="#toolkit">Toolkit <span>03</span></a>
-      <a href="#about">About <span>04</span></a>
-      <a href="#contact">Contact <span>05</span></a>
-    </nav>
-    <div class="menu-foot">
-      <a class="menu-email" href="mailto:aabdullaholcan@gmail.com">aabdullaholcan@gmail.com</a>
-      <div class="menu-actions">
-        <a class="btn btn-small" href="https://github.com/olcanaskar" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-        <button class="btn btn-small" type="button" data-print>Print CV</button>
-      </div>
-    </div>
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <ul class="projects">
+          <li>
+            <h3>HanyuPick</h3>
+            <p>An offline Mandarin flashcard app for the 5,000 HSK words. Six quiz directions, a mistake pool that keeps asking what you missed, custom decks and handwriting search. Android and web.</p>
+            <p class="meta">Expo, React Native, TypeScript.<br>
+            <a href="https://hanyupick.expo.app">Web</a>, <a href="https://github.com/olcanaskar/hanyupick/releases/latest">APK</a>, <a href="https://github.com/olcanaskar/hanyupick">code</a>.</p>
+          </li>
+          <li>
+            <h3>Translate Selection</h3>
+            <p>Select text on any page and a translation card opens in place. Nearly 60 languages, instant language switching, light and dark themes, and a keyboard shortcut. No account, ads or tracking.</p>
+            <p class="meta">JavaScript, Manifest V3.<br>
+            <a href="https://github.com/olcanaskar/translate-selection/releases/latest/download/translate-selection.zip">Install</a>, <a href="https://github.com/olcanaskar/translate-selection">code</a>.</p>
+          </li>
+          <li>
+            <h3>My Library</h3>
+            <p>A notebook that looks like a bookshelf. Each subject is a spine that grows as you add pages. Web, Windows, macOS and Android; everything stays on your device.</p>
+            <p class="meta">Next.js, React, TypeScript, Electron.<br>
+            <a href="https://my-library-pi-one.vercel.app">Web</a>, <a href="https://github.com/olcanaskar/my-library/releases/latest">downloads</a>, <a href="https://github.com/olcanaskar/my-library">code</a>.</p>
+          </li>
+          <li>
+            <h3>Cipher Translator</h3>
+            <p>Thirteen ways to encrypt, hash, encode or decode text, all offline. AES-256-GCM, SHA hashes, classical ciphers and twelve alphabets, with Material 3 colors.</p>
+            <p class="meta">React, TypeScript, Capacitor.<br>
+            <a href="https://github.com/olcanaskar/cipher-translator/releases/latest">APK</a>, <a href="https://github.com/olcanaskar/cipher-translator">code</a>.</p>
+          </li>
+          <li>
+            <h3>Tasks API</h3>
+            <p>A small REST API for tasks: JWT login, per-user data, pagination, soft delete, attachments, WebSockets and 69 tests. OpenAPI docs are included.</p>
+            <p class="meta">Deno, Hono, Drizzle, SQLite.<br>
+            <a href="https://tasks-api-f30l.onrender.com/docs">Docs</a>, <a href="https://github.com/olcanaskar/assignment5">code</a>.</p>
+          </li>
+          <li>
+            <h3>Usage Meter for OpenCode</h3>
+            <p>The 5-hour, weekly and monthly OpenCode Go allowance in the session header, with today's tokens and prompts in a popover.</p>
+            <p class="meta">TypeScript.<br>
+            <a href="https://github.com/olcanaskar/opencode-usage-meter">code</a>.</p>
+          </li>
+          <li>
+            <h3>Usage Meter for Antigravity</h3>
+            <p>A chat-header badge and side panel for Antigravity 2.x with context usage, token counts, a sparkline and weekly limits.</p>
+            <p class="meta">JavaScript.<br>
+            <a href="https://github.com/olcanaskar/antigravity-usage-meter">code</a>.</p>
+          </li>
+          <li>
+            <h3>Telegram Notify</h3>
+            <p>A two-way Telegram bridge for OpenCode. Finished turns and permission requests arrive on your phone; a reply becomes the session's next prompt.</p>
+            <p class="meta">TypeScript, Telegram Bot API.<br>
+            <a href="https://github.com/olcanaskar/telegram-notify">code</a>.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <p><strong>Management Information Systems</strong><br>
+        [University name], expected [Expected graduation year]</p>
+        <p class="small">Coursework: Web Based Application Programming (MIS 233), Fall 2026.</p>
+        <p>Two assignments worth opening: <a href="https://github.com/olcanaskar/mis233-assignment3">Task Manager with a Reducer</a> (React, useReducer, Vitest) and <a href="https://github.com/olcanaskar/mis233-assignment4">Destructuring Field Guide</a> (TypeScript, LaTeX).</p>
+      </section>
+
+      <section id="tools" aria-labelledby="tools-title">
+        <h2 id="tools-title">Tools</h2>
+        <p>TypeScript is my default. I use React, React Native and Expo on the front end, and Deno, Hono, Drizzle and SQLite on the server. I've also shipped an Electron app, a Capacitor Android app and a Manifest V3 browser extension.</p>
+        <p class="small">Also: JavaScript, Python, HTML/CSS, Java, TeX. Next.js, Vitest, GitHub Actions, Web Crypto.</p>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <p>I like software that works on a plane, opens without a login and doesn't ask me to create an account. Most of my projects start because I wanted the tool myself and couldn't find one I liked.</p>
+        <p>I'm a student, so most of my work is on GitHub rather than in a job history. The projects above are the best record I have of how I work: the first version, the README, the release notes, and the bug that only shows up on a phone.</p>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <p>Email is the best way to reach me: <a href="mailto:aabdullaholcan@gmail.com">aabdullaholcan@gmail.com</a>. I'm also on <a href="https://github.com/olcanaskar">GitHub</a>.</p>
+        <p>I'm happy to hear about internships, junior roles or a small project. I read every message.</p>
+        <p class="print"><button type="button" data-print>Print this page</button></p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Last updated November 2026. &copy; 2026 Abdullah Olcan Askar. No framework, no tracking.</p>
+    </footer>
   </div>
 
-  <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Abdullah Olcan Askar — Developer</p>
-          <h1 id="hero-title">Olcan<br><em>Askar</em></h1>
-          <p class="hero-lede">I build <em>small, careful software</em> that keeps your data yours.</p>
-          <p class="hero-text">Browser extensions, mobile apps and developer tools — usually local-first, always finished enough to install.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#work">Selected work <span class="arrow" aria-hidden="true">↓</span></a>
-            <a class="text-link" href="https://github.com/olcanaskar" target="_blank" rel="noopener">github.com/olcanaskar <span class="arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-
-        <aside class="spec-card" aria-label="Profile at a glance">
-          <div class="spec-head">
-            <span>Profile</span>
-            <span>2026</span>
-          </div>
-          <dl class="spec-list">
-            <div class="spec-row">
-              <dt>Focus</dt>
-              <dd>Local-first products &amp; developer tools</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Stack</dt>
-              <dd>TypeScript · React · Expo · Deno</dd>
-            </div>
-            <div class="spec-row">
-              <dt>On GitHub</dt>
-              <dd>Since Feb 2021 · 11 public repos</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Latest</dt>
-              <dd>Tasks API — Nov 2026</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Based in</dt>
-              <dd class="editable">[Your city]</dd>
-            </div>
-          </dl>
-          <div class="spec-foot">
-            <span class="spec-label">Email</span>
-            <button class="email-copy" type="button" data-copy-email="aabdullaholcan@gmail.com" aria-label="Copy email address aabdullaholcan@gmail.com">
-              <span>aabdullaholcan@gmail.com</span>
-              <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3">
-                <rect x="5.5" y="5.5" width="8" height="8"/>
-                <path d="M10.5 5.5v-3h-8v8h3"/>
-              </svg>
-            </button>
-          </div>
-          <div class="barcode" aria-hidden="true"></div>
-        </aside>
-      </div>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <div class="marquee-group">
-          <span>TypeScript</span><i>✳</i><span>React</span><i>✳</i><span>React Native</span><i>✳</i><span>Expo</span><i>✳</i><span>Next.js</span><i>✳</i><span>Deno</span><i>✳</i><span>Hono</span><i>✳</i><span>SQLite</span><i>✳</i><span>Capacitor</span><i>✳</i><span>Electron</span><i>✳</i><span>Manifest V3</span><i>✳</i><span>Web Crypto</span><i>✳</i><span>Material 3</span><i>✳</i><span>Telegram Bot API</span><i>✳</i>
-        </div>
-        <div class="marquee-group">
-          <span>TypeScript</span><i>✳</i><span>React</span><i>✳</i><span>React Native</span><i>✳</i><span>Expo</span><i>✳</i><span>Next.js</span><i>✳</i><span>Deno</span><i>✳</i><span>Hono</span><i>✳</i><span>SQLite</span><i>✳</i><span>Capacitor</span><i>✳</i><span>Electron</span><i>✳</i><span>Manifest V3</span><i>✳</i><span>Web Crypto</span><i>✳</i><span>Material 3</span><i>✳</i><span>Telegram Bot API</span><i>✳</i>
-        </div>
-      </div>
-    </div>
-
-    <div class="stats wrap" aria-label="Selected numbers">
-      <div class="stats-grid">
-        <div class="stat" data-reveal>
-          <span class="stat-num">10</span>
-          <span class="stat-label">Original projects</span>
-        </div>
-        <div class="stat" data-reveal>
-          <span class="stat-num">4</span>
-          <span class="stat-label">Platforms shipped</span>
-        </div>
-        <div class="stat" data-reveal>
-          <span class="stat-num">13</span>
-          <span class="stat-label">Ciphers &amp; codecs</span>
-        </div>
-        <div class="stat" data-reveal>
-          <span class="stat-num">69</span>
-          <span class="stat-label">API tests passing</span>
-        </div>
-      </div>
-    </div>
-
-    <section class="section wrap" id="work" aria-labelledby="work-title">
-      <div class="section-head">
-        <p class="section-kicker"><span class="kicker-num">01</span> Selected work</p>
-        <h2 id="work-title">Things I've shipped.</h2>
-        <p class="section-intro">Eight public projects, each built to be used rather than demoed. Filters are below; everything links to the source.</p>
-      </div>
-
-      <div class="work-toolbar">
-        <div class="filters" role="group" aria-label="Filter projects by type">
-          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All <span>8</span></button>
-          <button class="filter" type="button" data-filter="apps" aria-pressed="false">Apps <span>3</span></button>
-          <button class="filter" type="button" data-filter="extensions" aria-pressed="false">Extensions <span>1</span></button>
-          <button class="filter" type="button" data-filter="devtools" aria-pressed="false">Dev tools <span>3</span></button>
-          <button class="filter" type="button" data-filter="backend" aria-pressed="false">Backend <span>1</span></button>
-        </div>
-        <p class="filter-count" aria-live="polite"><span data-visible-count>8</span> <span data-count-label>projects</span></p>
-      </div>
-
-      <article class="feature" data-project data-category="apps">
-        <div class="feature-copy">
-          <div class="project-meta">
-            <span class="idx">01</span>
-            <span>Mobile app · 2026</span>
-          </div>
-          <h3 class="project-title">HanyuPick</h3>
-          <p class="project-lede">5,000 HSK words. Six quiz directions. One mistake pool.</p>
-          <p class="project-desc">An offline-first Mandarin trainer that keeps asking only what you got wrong. Custom JSON decks, handwriting search, streaks and per-level statistics — shipped as an Android APK and as a web app from the same Expo codebase.</p>
-          <ul class="tags" aria-label="Technologies">
-            <li>Expo SDK 57</li>
-            <li>React Native</li>
-            <li>TypeScript</li>
-            <li>EAS</li>
-          </ul>
-          <div class="project-links">
-            <a class="link-arrow" href="https://hanyupick.expo.app" target="_blank" rel="noopener">Open web app <span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="link-arrow" href="https://github.com/olcanaskar/hanyupick/releases/latest" target="_blank" rel="noopener">Download APK <span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="link-arrow link-quiet" href="https://github.com/olcanaskar/hanyupick" target="_blank" rel="noopener">Source <span class="arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <div class="feature-media">
-          <div class="phone-trio">
-            <figure class="device phone-a">
-              <img src="assets/img/hanyupick-raw-home.webp" width="720" height="1560" alt="HanyuPick home screen with the HSK level selector and study modes" loading="lazy" decoding="async">
-            </figure>
-            <figure class="device phone-b">
-              <img src="assets/img/hanyupick-raw-quiz-hanzi-to-pinyin.webp" width="720" height="1560" alt="HanyuPick quiz asking for the pinyin of a Chinese character" loading="lazy" decoding="async">
-            </figure>
-            <figure class="device phone-c">
-              <img src="assets/img/hanyupick-raw-statistics-calendar.webp" width="720" height="1560" alt="HanyuPick statistics screen with a monthly activity calendar" loading="lazy" decoding="async">
-            </figure>
-          </div>
-          <p class="media-note"><span class="swipe-only">Swipe to explore · </span>Same codebase · Android + web</p>
-        </div>
-      </article>
-
-      <div class="project-grid" data-project-grid>
-        <article class="project-card" data-project data-category="extensions">
-          <div class="browser-frame">
-            <div class="browser-bar" aria-hidden="true">
-              <span class="browser-dots"><i></i><i></i><i></i></span>
-              <span class="browser-label">Translate Selection</span>
-              <span class="browser-hint">Light / dark</span>
-            </div>
-            <div class="browser-view theme-swap">
-              <img src="assets/img/translate-selection.webp" width="1280" height="800" alt="Translate Selection card showing an English-to-Turkish translation of the word permission on a web page" loading="lazy" decoding="async">
-              <img src="assets/img/translate-selection-dark.webp" width="1280" height="800" alt="" aria-hidden="true" loading="lazy" decoding="async">
-            </div>
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <span class="idx">02</span>
-              <span>Browser extension · 2026</span>
-            </div>
-            <h3 class="project-title">Translate Selection</h3>
-            <p class="project-lede">Select text. Translate it without leaving the page.</p>
-            <p class="project-desc">A Manifest V3 extension for Brave, Chrome and Edge. A compact in-page card shows the main translation and other meanings by part of speech, with instant target switching, nearly 60 languages, light and dark themes, and a keyboard shortcut. No accounts, ads or tracking.</p>
-            <ul class="tags" aria-label="Technologies">
-              <li>JavaScript</li>
-              <li>Manifest V3</li>
-              <li>~60 languages</li>
-            </ul>
-            <div class="project-links">
-              <a class="link-arrow" href="https://github.com/olcanaskar/translate-selection/releases/latest/download/translate-selection.zip" target="_blank" rel="noopener">Install <span class="arrow" aria-hidden="true">↗</span></a>
-              <a class="link-arrow link-quiet" href="https://github.com/olcanaskar/translate-selection" target="_blank" rel="noopener">Source <span class="arrow" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card" data-project data-category="apps">
-          <div class="browser-frame browser-frame-dark">
-            <div class="browser-bar" aria-hidden="true">
-              <span class="browser-dots"><i></i><i></i><i></i></span>
-              <span class="browser-label">My Library</span>
-              <span class="browser-hint">Web · Windows · macOS · Android</span>
-            </div>
-            <div class="browser-view">
-              <img src="assets/img/my-library-desktop.webp" width="1240" height="782" alt="My Library desktop app showing a dark bookshelf with color-coded notebook spines and a nightly window scene" loading="lazy" decoding="async">
-            </div>
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <span class="idx">03</span>
-              <span>Desktop · mobile · web · 2026</span>
-            </div>
-            <h3 class="project-title">My Library</h3>
-            <p class="project-lede">Every subject a book. Every note a page.</p>
-            <p class="project-desc">A local-first notebook where subjects become spines on a library shelf and grow thicker as you add pages. Autosave, search, page turning, paper styles and a dark mode — on web, Windows, macOS and Android, with no account or server.</p>
-            <ul class="tags" aria-label="Technologies">
-              <li>Next.js</li>
-              <li>React</li>
-              <li>TypeScript</li>
-              <li>Electron</li>
-            </ul>
-            <div class="project-links">
-              <a class="link-arrow" href="https://my-library-pi-one.vercel.app" target="_blank" rel="noopener">Open web app <span class="arrow" aria-hidden="true">↗</span></a>
-              <a class="link-arrow" href="https://github.com/olcanaskar/my-library/releases/latest" target="_blank" rel="noopener">Downloads <span class="arrow" aria-hidden="true">↗</span></a>
-              <a class="link-arrow link-quiet" href="https://github.com/olcanaskar/my-library" target="_blank" rel="noopener">Source <span class="arrow" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card" data-project data-category="apps">
-          <div class="dark-stage">
-            <div class="phone-duo">
-              <figure class="device cipher-main">
-                <img src="assets/img/cipher-android.webp" width="720" height="1559" alt="Cipher Translator Android app with AES-256-GCM encryption selected and Material You colors" loading="lazy" decoding="async">
-              </figure>
-              <figure class="device cipher-second">
-                <img src="assets/img/cipher-alphabet.webp" width="360" height="800" alt="Cipher Translator alphabet picker listing twelve languages" loading="lazy" decoding="async">
-              </figure>
-            </div>
-            <p class="media-note media-note-light">13 transformations · 12 alphabets</p>
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <span class="idx">04</span>
-              <span>Android app · 2026</span>
-            </div>
-            <h3 class="project-title">Cipher Translator</h3>
-            <p class="project-lede">Encrypt, encode and decode without the text leaving your phone.</p>
-            <p class="project-desc">Thirteen transformations in one offline app: AES-256-GCM with a password, SHA hashes, classical ciphers and encodings across twelve alphabets. Material 3 styling with Android 12+ dynamic color, and unit tests for every codec — including tampered ciphertext and wrong passwords.</p>
-            <ul class="tags" aria-label="Technologies">
-              <li>React 19</li>
-              <li>TypeScript</li>
-              <li>Capacitor</li>
-              <li>Web Crypto</li>
-            </ul>
-            <div class="project-links">
-              <a class="link-arrow" href="https://github.com/olcanaskar/cipher-translator/releases/latest" target="_blank" rel="noopener">Download APK <span class="arrow" aria-hidden="true">↗</span></a>
-              <a class="link-arrow link-quiet" href="https://github.com/olcanaskar/cipher-translator" target="_blank" rel="noopener">Source <span class="arrow" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card" data-project data-category="backend">
-          <div class="terminal" aria-label="Terminal showing the Tasks API test suite and documentation">
-            <div class="terminal-bar" aria-hidden="true">
-              <span class="terminal-dots"><i></i><i></i><i></i></span>
-              <span class="terminal-title">assignment5 — deno</span>
-            </div>
-            <pre><span class="t-prompt">$</span> deno task test
-<span class="t-dim">running 69 tests from ./tests/</span>
-<span class="t-green">ok</span>  auth · jwt · rbac
-<span class="t-green">ok</span>  tasks · soft delete · restore
-<span class="t-green">ok</span>  uploads · websocket · cache
-<span class="t-green">ok</span>  rate limit · openapi · migrations
-
-<span class="t-strong">69 passed</span> | 0 failed | <span class="t-dim">0.86s</span>
-
-<span class="t-prompt">$</span> curl -s .../openapi.json
-<span class="t-dim"># OpenAPI 3 · Bearer auth · Swagger at /docs</span></pre>
-            <p class="terminal-note">Per-user tasks · JWT auth · Deno 2 · Hono · Drizzle · SQLite</p>
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <span class="idx">05</span>
-              <span>Backend · 2026</span>
-            </div>
-            <h3 class="project-title">Tasks API</h3>
-            <p class="project-lede">A strict little Tasks API, with 69 tests to prove it.</p>
-            <p class="project-desc">Deno 2 + Hono + Drizzle on SQLite. JWT auth with role checks, per-user task CRUD, pagination, soft delete and restore, image attachments, rate limiting and per-user WebSocket updates. Zod at every edge, one error shape, OpenAPI at <span class="mono-inline">/docs</span>.</p>
-            <ul class="tags" aria-label="Technologies">
-              <li>Deno</li>
-              <li>Hono</li>
-              <li>Drizzle</li>
-              <li>SQLite</li>
-              <li>Zod</li>
-            </ul>
-            <div class="project-links">
-              <a class="link-arrow" href="https://tasks-api-f30l.onrender.com/docs" target="_blank" rel="noopener">Swagger docs <span class="arrow" aria-hidden="true">↗</span></a>
-              <a class="link-arrow" href="https://tasks-api-f30l.onrender.com/health" target="_blank" rel="noopener">Live API <span class="arrow" aria-hidden="true">↗</span></a>
-              <a class="link-arrow link-quiet" href="https://github.com/olcanaskar/assignment5" target="_blank" rel="noopener">Source <span class="arrow" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div class="tooling" data-tool-group>
-        <div class="tooling-head">
-          <h3>Also in the toolbox</h3>
-          <p>Small plugins that remove friction from the tools I use every day.</p>
-        </div>
-        <div class="tool-grid">
-          <article class="tool-card" data-project data-category="devtools">
-            <div class="tool-media meter-mock" aria-hidden="true">
-              <div class="meter-top">
-                <span class="meter-app">opencode</span>
-                <span class="meter-pill">5h <b>85%</b></span>
-                <span class="meter-pill">7d <b>89%</b></span>
-                <span class="meter-pill">30d <b>95%</b></span>
-              </div>
-              <div class="meter-rows">
-                <div class="meter-row"><span>5-hour</span><span class="meter-bar"><i style="width:85%"></i></span><em>left</em></div>
-                <div class="meter-row"><span>Weekly</span><span class="meter-bar"><i style="width:89%"></i></span><em>left</em></div>
-                <div class="meter-row"><span>Monthly</span><span class="meter-bar"><i style="width:95%"></i></span><em>left</em></div>
-              </div>
-            </div>
-            <div class="project-meta">
-              <span class="idx">06</span>
-              <span>OpenCode plugin · 2026</span>
-            </div>
-            <h4 class="tool-title">Usage Meter for OpenCode</h4>
-            <p class="tool-desc">Reads OpenCode's local usage API and puts the 5-hour, weekly and monthly allowance in the session header, with today's tokens and prompts in a popover.</p>
-            <ul class="tags" aria-label="Technologies">
-              <li>TypeScript</li>
-              <li>OpenCode</li>
-            </ul>
-            <a class="link-arrow link-quiet" href="https://github.com/olcanaskar/opencode-usage-meter" target="_blank" rel="noopener">Source <span class="arrow" aria-hidden="true">↗</span></a>
-          </article>
-
-          <article class="tool-card" data-project data-category="devtools">
-            <div class="tool-media tool-media-antigravity">
-              <img src="assets/img/antigravity-panel.webp" width="400" height="900" alt="Usage Meter side panel for Antigravity showing context usage, token counts, a sparkline and weekly limits" loading="lazy" decoding="async">
-            </div>
-            <div class="project-meta">
-              <span class="idx">07</span>
-              <span>Antigravity plugin · 2026</span>
-            </div>
-            <h4 class="tool-title">Usage Meter for Antigravity</h4>
-            <p class="tool-desc">A chat-header badge and side panel for Antigravity 2.x: live context usage, token counts, a history sparkline and color-coded weekly limits.</p>
-            <ul class="tags" aria-label="Technologies">
-              <li>JavaScript</li>
-              <li>Antigravity</li>
-            </ul>
-            <a class="link-arrow link-quiet" href="https://github.com/olcanaskar/antigravity-usage-meter" target="_blank" rel="noopener">Source <span class="arrow" aria-hidden="true">↗</span></a>
-          </article>
-
-          <article class="tool-card" data-project data-category="devtools">
-            <div class="tool-media telegram-mock" aria-hidden="true">
-              <div class="tg-top">
-                <span class="tg-avatar">OC</span>
-                <span>OpenCode</span>
-                <span class="tg-online"></span>
-              </div>
-              <div class="tg-chat">
-                <div class="tg-bubble">
-                  <strong>✅ Turn complete</strong>
-                  <span>Project: telegram-notify</span>
-                  <span>README written. Commit is next.</span>
-                  <em>↩︎ Reply to keep the session going.</em>
-                </div>
-                <div class="tg-reply">Add the release notes.</div>
-                <span class="tg-delivered">📨 Delivered → session</span>
-              </div>
-            </div>
-            <div class="project-meta">
-              <span class="idx">08</span>
-              <span>OpenCode plugin · 2026</span>
-            </div>
-            <h4 class="tool-title">Telegram Notify</h4>
-            <p class="tool-desc">A two-way Telegram bridge: finished turns, failures and permission requests land on your phone, and a reply becomes the session's next prompt.</p>
-            <ul class="tags" aria-label="Technologies">
-              <li>TypeScript</li>
-              <li>Telegram Bot API</li>
-            </ul>
-            <a class="link-arrow link-quiet" href="https://github.com/olcanaskar/telegram-notify" target="_blank" rel="noopener">Source <span class="arrow" aria-hidden="true">↗</span></a>
-          </article>
-        </div>
-      </div>
-
-      <p class="work-more" data-reveal>There is more in the archive. <a class="text-link" href="https://github.com/olcanaskar?tab=repositories" target="_blank" rel="noopener">All repositories <span class="arrow" aria-hidden="true">↗</span></a></p>
-    </section>
-
-    <section class="section wrap" id="coursework" aria-labelledby="coursework-title">
-      <div class="section-head">
-        <p class="section-kicker"><span class="kicker-num">02</span> Coursework</p>
-        <h2 id="coursework-title">Foundations, tested.</h2>
-        <p class="section-intro">Two assignments that turned into reference material, built for MIS 233 — Web Based Application Programming, Fall 2026.</p>
-      </div>
-
-      <div class="course-list">
-        <a class="course-item" href="https://github.com/olcanaskar/mis233-assignment3" target="_blank" rel="noopener" data-reveal>
-          <span class="course-index">01</span>
-          <span class="course-main">
-            <span class="course-title">Task Manager with a Reducer</span>
-            <span class="course-desc">A React task manager with a pure reducer, undo, derived filters and counts, and a strict TypeScript build. Tested with Vitest.</span>
-          </span>
-          <span class="course-tags">React · useReducer · Vitest</span>
-          <span class="arrow course-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="course-item" href="https://github.com/olcanaskar/mis233-assignment4" target="_blank" rel="noopener" data-reveal>
-          <span class="course-index">02</span>
-          <span class="course-main">
-            <span class="course-title">Destructuring Field Guide</span>
-            <span class="course-desc">A field guide to JavaScript and TypeScript destructuring with tested examples, real Letterboxd data and LaTeX typesetting.</span>
-          </span>
-          <span class="course-tags">TypeScript · LaTeX · Vite</span>
-          <span class="arrow course-arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <p class="course-note">The fifth assignment is the <a class="text-link" href="#work">Tasks API</a> in selected work.</p>
-    </section>
-
-    <section class="section wrap" id="toolkit" aria-labelledby="toolkit-title">
-      <div class="section-head">
-        <p class="section-kicker"><span class="kicker-num">03</span> Toolkit</p>
-        <h2 id="toolkit-title">Tools I've shipped with.</h2>
-        <p class="section-intro">Not a list of everything I've read about — the languages, frameworks and platforms behind the projects above.</p>
-      </div>
-
-      <div class="skill-grid">
-        <div class="skill-group" data-reveal>
-          <h3>Languages</h3>
-          <p>TypeScript, JavaScript, Python, HTML, CSS, Java, TeX</p>
-        </div>
-        <div class="skill-group" data-reveal>
-          <h3>Frontend</h3>
-          <p>React 19, React Native, Expo SDK 57, Next.js 16, Vite, Material 3</p>
-        </div>
-        <div class="skill-group" data-reveal>
-          <h3>Backend</h3>
-          <p>Deno 2, Hono, Drizzle ORM, SQLite / libSQL, Zod, REST, OpenAPI</p>
-        </div>
-        <div class="skill-group" data-reveal>
-          <h3>Platforms</h3>
-          <p>Browser extensions (MV3), Android (Capacitor), Electron, EAS, Vercel, GitHub Actions</p>
-        </div>
-        <div class="skill-group" data-reveal>
-          <h3>Data &amp; security</h3>
-          <p>Web Crypto (AES-GCM, PBKDF2), JWT, rate limiting, local-first storage, soft deletes</p>
-        </div>
-        <div class="skill-group" data-reveal>
-          <h3>Practice</h3>
-          <p>Automated tests (Vitest, Deno test), CI, strict TypeScript, release packaging, technical writing</p>
-        </div>
-      </div>
-
-      <div class="language-mix" data-reveal>
-        <div class="language-head">
-          <span class="spec-label">Language mix across 10 original repositories</span>
-          <span class="language-total">2.2 MB · GitHub Linguist</span>
-        </div>
-        <div class="language-bar" role="img" aria-label="TypeScript 70.7 percent, JavaScript 15.6 percent, CSS 6.2 percent, HTML 3.4 percent, Python 2 percent, TeX 1.4 percent, other 0.7 percent">
-          <span class="lang lang-ts" style="width:70.7%"></span>
-          <span class="lang lang-js" style="width:15.6%"></span>
-          <span class="lang lang-css" style="width:6.2%"></span>
-          <span class="lang lang-html" style="width:3.4%"></span>
-          <span class="lang lang-py" style="width:2%"></span>
-          <span class="lang lang-tex" style="width:1.4%"></span>
-          <span class="lang lang-other" style="width:0.7%"></span>
-        </div>
-        <ul class="language-legend">
-          <li><i class="lang-ts"></i>TypeScript <span>70.7%</span></li>
-          <li><i class="lang-js"></i>JavaScript <span>15.6%</span></li>
-          <li><i class="lang-css"></i>CSS <span>6.2%</span></li>
-          <li><i class="lang-html"></i>HTML <span>3.4%</span></li>
-          <li><i class="lang-py"></i>Python <span>2.0%</span></li>
-          <li><i class="lang-tex"></i>TeX <span>1.4%</span></li>
-          <li><i class="lang-other"></i>Other <span>0.7%</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section wrap" id="about" aria-labelledby="about-title">
-      <div class="section-head">
-        <p class="section-kicker"><span class="kicker-num">04</span> About</p>
-        <h2 id="about-title">Small problems, finished properly.</h2>
-        <p class="section-intro">A developer who likes the last 10% — the install path, the README, the edge cases, the interface that stays out of the way.</p>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-statement" data-reveal>
-          <p>Most of my work starts with a <em>small annoyance.</em></p>
-          <div class="about-sign">
-            <span class="signature">Olcan</span>
-            <span class="sign-note">Abdullah Olcan Askar<br>Developer · MIS student</span>
-          </div>
-        </div>
-        <div class="about-body" data-reveal>
-          <p>The pattern is usually the same: a tool that should be one keystroke away, an app that shouldn't need an account, a quota I can't see, a note that belongs on my device. I build the version I want to use.</p>
-          <p>That has meant browser extensions, Android apps, Electron and Expo builds, Deno APIs, and plugins for the coding agents I use every day. I care about the last 10%: an install path, a README that explains the tradeoffs, tests for the edge cases, and an interface that stays out of the way.</p>
-          <ol class="principles">
-            <li>
-              <span class="principle-num">01</span>
-              <div>
-                <h3>Local-first by default</h3>
-                <p>No accounts, ads or tracking where I can avoid them. When a project touches user data, it stays on the device.</p>
-              </div>
-            </li>
-            <li>
-              <span class="principle-num">02</span>
-              <div>
-                <h3>Finish the edges</h3>
-                <p>A release, install notes, empty states, keyboard access, light and dark themes — the parts that make software feel finished.</p>
-              </div>
-            </li>
-            <li>
-              <span class="principle-num">03</span>
-              <div>
-                <h3>Write it down</h3>
-                <p>Every repository carries its own manual: what it does, how to run it, what is tested, and what is still missing.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="about-cards">
-        <aside class="info-card" data-reveal>
-          <span class="spec-label">Education</span>
-          <h3>Management Information Systems</h3>
-          <p class="editable-line">[University name] · [Expected graduation year]</p>
-          <p class="info-note">Relevant coursework: Web Based Application Programming (MIS 233), Fall 2026.</p>
-        </aside>
-        <aside class="info-card info-card-accent" data-reveal>
-          <span class="spec-label">Currently</span>
-          <h3>Tooling for AI-assisted development</h3>
-          <p>Usage meters and bridges for OpenCode and Antigravity — the tools I use to build the rest.</p>
-          <a class="link-arrow" href="https://github.com/olcanaskar?tab=repositories" target="_blank" rel="noopener">See the repositories <span class="arrow" aria-hidden="true">↗</span></a>
-        </aside>
-      </div>
-    </section>
-  </main>
-
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap contact-inner">
-      <p class="section-kicker contact-kicker"><span class="kicker-num">05</span> Contact</p>
-      <h2 id="contact-title">Have a small problem<br><em>worth solving?</em></h2>
-      <p class="contact-text">I'm interested in internships, junior roles and projects where careful, local-first software matters. Email is the fastest way to reach me.</p>
-      <a class="contact-email" href="mailto:aabdullaholcan@gmail.com">aabdullaholcan@gmail.com <span class="arrow" aria-hidden="true">↗</span></a>
-      <div class="contact-actions">
-        <a class="btn btn-light" href="https://github.com/olcanaskar" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-        <button class="btn btn-outline-light" type="button" data-copy-email="aabdullaholcan@gmail.com">Copy email</button>
-        <button class="btn btn-outline-light" type="button" data-print>Print CV</button>
-      </div>
-    </div>
-
-    <footer class="footer">
-      <div class="wrap footer-inner">
-        <span>© 2026 Olcan Askar</span>
-        <span class="footer-note">Built from public GitHub data · Last synced November 2026 · No tracking on this site</span>
-        <a class="footer-top" href="#top">Back to top <span class="arrow" aria-hidden="true">↑</span></a>
-      </div>
-    </footer>
-  </section>
-
-  <div class="toast" role="status" aria-live="polite" data-toast></div>
-
-  <script src="assets/js/main.js" defer></script>
+  <script>
+    document.querySelectorAll("[data-print]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        window.print();
+      });
+    });
+  </script>
 </body>
 </html>
